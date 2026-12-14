@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #fffaf4;
+    color: #39483f;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background-color: #ffffff;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #527b65;
+}
+
+.main-nav {
+    display: flex;
+    gap: 28px;
+}
+
+.main-nav a {
+    color: #46574b;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+    color: #d99b67;
+}
+
+.button {
+    display: inline-block;
+    background-color: #6c9679;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.button:hover {
+    background-color: #527b65;
+    transform: translateY(-3px);
+}
+
+.text-link {
+    display: inline-block;
+    color: #648d70;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: #d99b67;
+    transform: translateX(5px);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #d99b67;
+    outline-offset: 4px;
+}
+
+.page-intro {
+    text-align: center;
+    padding: 90px 12%;
+    background: linear-gradient(
+        135deg,
+        #edf4e9,
+        #fff1df
+    );
+}
+
+.page-intro h1 {
+    font-size: 43px;
+    color: #527b65;
+    margin: 15px 0;
+    line-height: 1.25;
+}
+
+.page-intro p {
+    max-width: 750px;
+    margin: auto;
+    color: #68776c;
+    font-size: 17px;
+}
+
+.tag {
+    display: inline-block;
+    color: #b47b4d;
+    background-color: #f9ead9;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: #527b65;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #748076;
+}
+
+.services-section {
+    padding: 80px 8%;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding: 50px 8%;
+}
+
+.services-section .content-grid {
+    padding: 0;
+}
+
+.content-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #edf0e9;
+    box-shadow: 0 6px 22px rgba(60,80,60,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.content-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(60,80,60,0.12);
+}
+
+.content-card h2 {
+    font-size: 22px;
+    color: #527b65;
+    margin: 12px 0;
+}
+
+.content-card p {
+    color: #748076;
+    font-size: 15px;
+}
+
+.icon-bubble {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8eddf;
+    border-radius: 50%;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.why-us {
+    background-color: #edf4e9;
+    padding: 75px 12%;
+    text-align: center;
+}
+
+.why-us h2 {
+    color: #527b65;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.why-us ul {
+    list-style: none;
+    margin: 25px auto;
+    max-width: 500px;
+    text-align: left;
+}
+
+.why-us li {
+    padding: 9px 0;
+    color: #526458;
+}
+
+.why-us li::before {
+    content: "✓";
+    color: #648d70;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.about-story {
+    padding: 80px 12%;
+    text-align: center;
+}
+
+.about-story p {
+    max-width: 850px;
+    margin: auto;
+    color: #68776c;
+    font-size: 17px;
+}
+
+
+.values-section {
+    background-color: #f5f5ed;
+    padding: 80px 8%;
+}
+
+.values-section .content-grid {
+    padding: 0;
+}
+
+
+.our-goal {
+    text-align: center;
+    padding: 90px 12%;
+    background: linear-gradient(
+        135deg,
+        #fff0df,
+        #edf4e9
+    );
+}
+
+.our-goal h2 {
+    color: #527b65;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.our-goal p {
+    max-width: 700px;
+    margin: 0 auto 25px;
+    color: #68776c;
+}
+
+
+.notice {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 18px 25px;
+    background-color: #fff0dc;
+    border-left: 5px solid #d99b67;
+    border-radius: 8px;
+    color: #725a43;
+    font-size: 14px;
+}
+
+
+.site-footer {
+    background-color: #527b65;
+    color: white;
+    text-align: center;
+    padding: 30px 8%;
+}
+
+.site-footer a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #ffe2bd;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-intro,
+.content-card {
+    animation: fadeIn 0.7s ease;
+}
+
+
+@media (max-width: 900px) {
+
+    .content-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-header {
+        padding: 20px 5%;
+    }
+
+    .main-nav {
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .page-intro {
+        padding: 60px 7%;
+    }
+
+    .page-intro h1 {
+        font-size: 31px;
+    }
+
+    .services-section,
+    .values-section {
+        padding: 55px 6%;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        padding: 25px 0;
+    }
+
+    .section-heading h2,
+    .why-us h2,
+    .our-goal h2 {
+        font-size: 27px;
+    }
+
+    .about-story,
+    .why-us,
+    .our-goal {
+        padding: 60px 7%;
+    }
+
+    .notice {
+        margin: 25px 6%;
+    }
+
+}
