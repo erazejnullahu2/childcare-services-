@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sq">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Kontakto Little Nest ose rezervo një vizitë në qendrën tonë të kujdesit për fëmijë.">
+    <title>Kontakti | Little Nest</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body><a class="skip-link" href="#main">Kalo te përmbajtja</a>
+    <header class="site-header">
+        <div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">✿</span><span>little
+                    nest<small>kujdes me dashuri</small></span></a><button class="menu-toggle" aria-expanded="false"
+                aria-controls="primary-nav">Menu <span>☰</span></button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Navigimi kryesor"><a href="index.html">Kryefaqja</a><a
+                    href="services.html">Shërbimet</a><a href="programs.html">Programet</a><a href="about.html">Rreth
+                    nesh</a><a class="active" href="contact.html">Kontakti</a><a class="button button-small"
+                    href="#booking">Rezervo vizitë ↗</a></nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="index.html">Kryefaqja</a> / Kontakti</p>
+                <p class="eyebrow">Jemi një mesazh larg</p>
+                <h1>Le të takohemi.<br><em>Vogëlushët janë të mirëpritur.</em></h1>
+                <p>Na trego çfarë po kërkon për familjen tënde. Mund të pyesësh për një vizitë, programet ose rutinën
+                    ditore.</p>
+            </div>
+        </section>
+        <section class="page-body container">
+            <div class="form-layout">
+                <aside>
+                    <div class="contact-card">
+                        <h2>Na gjen këtu</h2>
+                        <div class="contact-line"><strong>Adresa</strong>Rr. Shembull, Prishtinë, Kosovë</div>
+                        <div class="contact-line"><strong>Telefoni</strong><a href="tel:+38344123456">+383 44 123
+                                456</a></div>
+                        <div class="contact-line"><strong>Email</strong><a
+                                href="mailto:pershendetje@littlenest.test">pershendetje@littlenest.test</a></div>
+                        <div class="contact-line"><strong>Orari</strong>Hënë – Premte, 07:30 – 17:30</div>
+                    </div>
+                    <div class="map-panel" role="img" aria-label="Ilustrim dekorativ i lokacionit, adresa shembull">
+                        <div><span class="map-pin">📍</span>
+                            <p>Prishtinë, Kosovë</p>
+                            <p>Lokacion ilustrues për projektin</p>
+                        </div>
+                    </div>
+                </aside>
+                <section class="form-card" id="booking">
+                    <p class="eyebrow">Rezervo një vizitë</p>
+                    <h2>Na shkruaj pak për ju</h2>
+                    <p class="legal-note">Fushat me * janë të nevojshme. Ky formular demonstrues nuk dërgon të dhëna në
+                        server.</p>
+                    <form id="booking-form" novalidate>
+                        <div class="form-grid">
+                            <div class="field"><label for="parent-name">Emri i prindit *</label><input id="parent-name"
+                                    name="parentName" autocomplete="name" required minlength="2"
+                                    aria-describedby="name-error"><span class="error" id="name-error"></span></div>
+                            <div class="field"><label for="email">Email *</label><input id="email" name="email"
+                                    type="email" autocomplete="email" required aria-describedby="email-error"><span
+                                    class="error" id="email-error"></span></div>
+                            <div class="field"><label for="child-age">Mosha e fëmijës *</label><select id="child-age"
+                                    name="childAge" required aria-describedby="age-error">
+                                    <option value="">Zgjidh moshën</option>
+                                    <option value="1-2">1–2 vjeç</option>
+                                    <option value="3-4">3–4 vjeç</option>
+                                    <option value="5-6">5–6 vjeç</option>
+                                </select><span class="error" id="age-error"></span></div>
+                            <div class="field"><label for="visit-date">Data e preferuar</label><input id="visit-date"
+                                    name="visitDate" type="date"></div>
+                            <div class="field full"><label for="interest">Për çfarë dëshiron të flasim?</label><select
+                                    id="interest" name="interest">
+                                    <option>Kujdes ditor</option>
+                                    <option>Programet</option>
+                                    <option>Kujdes fleksibil</option>
+                                    <option>Tjetër</option>
+                                </select></div>
+                            <div class="field full"><label for="message">Mesazhi yt</label><textarea id="message"
+                                    name="message" maxlength="500"
+                                    placeholder="Pyetjet ose nevojat tuaja..."></textarea></div>
+                            <div class="field full"><label><input type="checkbox" id="consent" required> Pajtohem që
+                                    ekipi demonstrues të më kontaktojë për këtë kërkesë. *</label><span class="error"
+                                    id="consent-error"></span></div>
+                        </div>
+                        <div class="form-actions"><button class="button" type="submit">Dërgo kërkesën
+                                <span>→</span></button></div>
+                        <p id="form-feedback" class="success-message" role="status" aria-live="polite" hidden></p>
+                    </form>
+                </section>
+            </div>
+            <section id="privacy" class="privacy-copy" style="margin-top:55px">
+                <h2 style="font:600 24px var(--serif);color:var(--ink)">Privatësia</h2>
+                <p>Formulari është demonstrues dhe të dhënat nuk ruhen e nuk dërgohen askund. Mos vendos të dhëna reale
+                    të ndjeshme. Në një shërbim real, kjo faqe do të shpjegonte qartë përdorimin dhe ruajtjen e të
+                    dhënave.</p>
+            </section>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-top">
+            <div><a class="brand" href="index.html"><span class="brand-mark">✿</span><span>little nest<small>kujdes me
+                            dashuri</small></span></a>
+                <p>Një fillim i butë për hapa të mëdhenj.</p>
+            </div>
+            <div><strong>Eksploro</strong><a href="services.html">Shërbimet</a><a href="programs.html">Programet</a><a
+                    href="about.html">Rreth nesh</a></div>
+            <div><strong>Na gjej</strong><span>Prishtinë, Kosovë</span><a href="tel:+38344123456">+383 44 123 456</a><a
+                    href="mailto:pershendetje@littlenest.test">pershendetje@littlenest.test</a></div>
+            <div><strong>Orari</strong><span>Hënë – Premte</span><span>07:30 – 17:30</span><a
+                    href="contact.html">Kontakti &amp; harta →</a></div>
+        </div>
+        <div class="container footer-bottom"><span>© <span data-year></span> Little Nest · Projekt mësimor</span><a
+                href="#privacy">Privatësia</a></div>
+    </footer>
+</body>
+
+</html>
