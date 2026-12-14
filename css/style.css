@@ -1404,3 +1404,25 @@ h2 em {
         transition-duration: .01ms !important
     }
 }
+
+.program-card{
+    border: 1px solid #e9e6df;
+    border-radius: 8px;
+    padding: 24px;
+    transition: transform 0.2s ease; 
+}
+
+.program-card:hover{
+    transform: translateY(-4px);
+}
+
+@media(max-width: 720px){
+    .service-grid,
+    .content-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .primary-nav{
+    flex-direction: column;
+    }
+}
