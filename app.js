@@ -16,6 +16,7 @@ const quoteName = document.querySelector("[data-quote-name]");
 function showTestimonial(index) {
   currentTestimonial = (index + testimonials.length) % testimonials.length;
   const testimonial = testimonials[currentTestimonial];
+  
   if (quoteElement && quoteName) {
     quoteElement.textContent = testimonial.quote;
     quoteName.textContent = testimonial.name;
