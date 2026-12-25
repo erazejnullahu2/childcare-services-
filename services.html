@@ -5,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="Zbuloni shërbimet e Little Nest për kujdesin dhe zhvillimin e fëmijëve.">
+    <meta name="description" content="Zbuloni shërbimet e Little Nest për kujdesin dhe zhvillimin e fëmijëve.">
 
     <title>Shërbimet | Little Nest</title>
 
@@ -15,28 +14,37 @@
 
 <body>
 
+    <a class="skip-link" href="#main">Kalo te përmbajtja</a>
+
     <header class="site-header">
+        <div class="container nav-wrap">
 
-        <a href="index.html" class="logo">
-            Little Nest
-        </a>
+            <a href="index.html" class="brand">
+                <span class="brand-mark">✿</span>
+                <span>little nest<small>kujdes me dashuri</small>
+                </span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+                Menu <span aria-hidden="true">☰</span>
+            </button>
 
-        <nav class="main-nav" aria-label="Navigimi kryesor">
-            <a href="index.html">Ballina</a>
-            <a href="services.html" aria-current="page">Shërbimet</a>
-            <a href="about.html">Rreth nesh</a>
-            <a href="contact.html">Kontakti</a>
-        </nav>
+            <nav id="primary-nav" class="primary-nav" aria-label="Navigimi kryesor">
+                <a href="index.html">Ballina</a>
+                <a href="services.html" aria-current="page">Shërbimet</a>
+                <a href="programs.html">Programet</a>
+                <a href="about.html">Rreth nesh</a>
+                <a href="contact.html">Kontakti</a>
+            </nav>
 
-        <a href="contact.html#booking" class="button">
-            Rezervo tani
-        </a>
-
+            <a href="contact.html#booking" class="button">
+                Rezervo tani
+            </a>
+        </div>
     </header>
 
 
-    <main>
-        <section class="page-intro">
+    <main id="main">
+        <section class="page-intro container">
 
             <span class="tag">Shërbimet tona</span>
 
@@ -51,16 +59,18 @@
 
         </section>
 
-        <section class="services-section" id="services">
+        <section class="services-section container" id="services">
 
             <div class="section-heading">
-                <span class="tag">Çfarë ofrojmë?</span>
-                <h2>Shërbimet tona kryesore</h2>
+                <div>
+                    <span class="tag">Çfarë ofrojmë?</span>
+                    <h2>Shërbimet tona kryesore</h2>
 
-                <p>
-                    Zgjidhni shërbimin që i përshtatet më së miri
-                    nevojave të fëmijës suaj.
-                </p>
+                    <p>
+                        Zgjidhni shërbimin që i përshtatet më së miri
+                        nevojave të fëmijës suaj.
+                    </p>
+                </div>
             </div>
 
 
@@ -73,7 +83,7 @@
 
                     <span class="tag">Ditore · 1–6 vjeç</span>
 
-                    <h2>Kujdes ditor</h2>
+                    <h3>Kujdes ditor</h3>
 
                     <p>
                         Një ditë me lojë, aktivitete, pushim dhe
@@ -93,7 +103,7 @@
 
                     <span class="tag">Sipas orarit</span>
 
-                    <h2>Kujdes individual</h2>
+                    <h3>Kujdes individual</h3>
 
                     <p>
                         Kujdes i përshtatur sipas nevojave të
@@ -115,7 +125,7 @@
 
                     <span class="tag">Kreativitet dhe argëtim</span>
 
-                    <h2>Aktivitete edukative</h2>
+                    <h3>Aktivitete edukative</h3>
 
                     <p>
                         Vizatim, ngjyrosje, punime kreative dhe
@@ -137,7 +147,7 @@
 
                     <span class="tag">Të mësuarit përmes lojës</span>
 
-                    <h2>Mbështetje në mësim</h2>
+                    <h3>Mbështetje në mësim</h3>
 
                     <p>
                         Aktivitete të thjeshta edukative që
@@ -159,7 +169,7 @@
 
                     <span class="tag">Aktivitete në natyrë</span>
 
-                    <h2>Lojëra dhe argëtim</h2>
+                    <h3>Lojëra dhe argëtim</h3>
 
                     <p>
                         Aktivitete argëtuese dhe lojëra që
@@ -180,7 +190,7 @@
 
                     <span class="tag">Kujdes dhe mirëqenie</span>
 
-                    <h2>Përkujdesje e përditshme</h2>
+                    <h3>Përkujdesje e përditshme</h3>
 
                     <p>
                         Vëmendje ndaj nevojave të përditshme të
@@ -198,7 +208,7 @@
 
         </section>
 
-        <section class="why-us">
+        <section class="why-us container">
 
             <span class="tag">Pse Little Nest?</span>
 
@@ -226,6 +236,7 @@
         <a href="about.html">Mëso më shumë për ne</a>
 
     </footer>
-
+    <script src="app.js" defer></script>
 </body>
+
 </html>
