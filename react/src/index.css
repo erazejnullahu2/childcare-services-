@@ -1,0 +1,86 @@
+@import "../../css/style.css";
+
+.page-intro,
+.services-section,
+.about-story,
+.values-section,
+.our-goal,
+.why-us,
+main > .content-grid,
+main > .filter-bar,
+main > .form-layout,
+main > .team-grid,
+main > .notice {
+    width: min(1160px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.page-intro {
+    padding: 65px 0 40px;
+}
+
+.page-intro h1 {
+    font-size: clamp(34px, 4vw, 52px);
+    max-width: 900px;
+    margin: 18px 0;
+    line-height: 1.15;
+}
+
+.page-intro p {
+    color: var(--muted);
+    max-width: 750px;
+    line-height: 1.8;
+}
+
+.services-section,
+.about-story,
+.values-section {
+    padding: 35px 0 65px;
+}
+
+.services-section .section-heading,
+.about-story .section-heading,
+.values-section .section-heading {
+    display: block;
+}
+
+.content-grid {
+    gap: 24px;
+}
+
+main > .content-grid,
+main > .form-layout {
+    margin-bottom: 70px;
+}
+
+.why-us,
+.our-goal {
+    background: #f4f4ec;
+    padding: 40px;
+    border-radius: 8px;
+    margin-bottom: 65px;
+}
+
+.form-card {
+    scroll-margin-top: 105px;
+}
+
+.field input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+@media (max-width: 720px) {
+    .page-intro {
+        padding: 40px 0 25px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-us,
+    .our-goal {
+        padding: 24px;
+    }
+}
