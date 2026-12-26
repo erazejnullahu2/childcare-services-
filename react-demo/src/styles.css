@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+body {
+  color: #26352e;
+}
+
+.react-hero {
+  padding: 68px 0 40px;
+}
+
+.react-hero h2 span {
+  color: #527b61;
+}
+
+.program-card {
+  height: 100%;
+  border: 1px solid #e9e6df !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.program-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px #384b3512 !important;
+}
+
+.program-icon {
+  background: #e6efe5 !important;
+  width: 48px !important;
+  height: 48px !important;
+  margin-bottom: 17px;
+  font-size: 23px !important;
+}
+
+.welcome-card {
+  margin-top: 30px;
+  background: #f2f5ed !important;
+}
+
+.name-input {
+  min-width: 220px;
+  padding: 12px 14px;
+  border: 1px solid #dfe4dc;
+  border-radius: 6px;
+  font: inherit;
+}
