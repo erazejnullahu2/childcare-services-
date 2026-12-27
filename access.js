@@ -51,7 +51,7 @@ $("auth-form").onsubmit = async (event) => {
       const { user } = await createUserWithEmailAndPassword(auth, email, $("password").value);
       await updateProfile(user, { displayName: name });
       $("p-name").value = name;
-      // Përshëndetja: përdor të njëjtat ID si te booking.js
+   
       emailjs.send("service_y1k77wp", "template_2wqk0yf", { email }, { publicKey: "T7i5JYEh3F0VdXl_E" })
         .catch(console.log);
     } else {
