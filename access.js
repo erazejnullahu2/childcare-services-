@@ -92,6 +92,8 @@ $("profile-form").onsubmit = async (event) => {
   try {
     await setDoc(doc(db, "children", auth.currentUser.uid), {
       parentName: $("p-name").value.trim(),
+      childName: $("p-child").value.trim(),
+      email: auth.currentUser.email,
       age,
       educator: EDUCATORS[age],
     });
@@ -107,17 +109,48 @@ $("logout").onclick = () => signOut(auth);
 onAuthStateChanged(auth, async (user) => {
   $("auth-form").hidden = !!user;
   $("profile-form").hidden = !user;
+  $("teacher-card").hidden = !!user;
   $("msg").textContent = "";
   if (!user) {
     $("profile-form").reset();
     return;
   }
   try {
+    if ((await getDoc(doc(db, "teachers", user.uid))).exists()) {
+      location.href = "teacher.html";
+      return;
+    }
+
     const saved = (await getDoc(doc(db, "children", user.uid))).data() || {};
     $("p-name").value = saved.parentName || user.displayName || $("p-name").value;
     $("p-age").value = saved.age || "";
+    $("p-child").value = saved.childName || "";
     showChildInfo();
   } catch (error) {
     $("msg").textContent = "Leximi dështoi: " + error.code;
   }
 });
+$("teacher-form").onsubmit = async (event) => {
+  event.preventDefault();
+  $("t-msg").textContent = "";
+  try {
+    const { user } = await signInWithEmailAndPassword(auth, $("t-email").value.trim(), $("t-password").value);
+    if ((await getDoc(doc(db, "teachers", user.uid))).exists()) {
+      location.href = "teacher.html";
+    } else {
+      await signOut(auth);
+      $("t-msg").textContent = "Kjo llogari nuk është mësimdhënës.";
+    }
+  } catch (error) {
+    $("t-msg").textContent = "Kyçja dështoi: " + error.code;
+  }
+};
+
+$("t-forgot").onclick = async () => {
+  try {
+    await sendPasswordResetEmail(auth, $("t-email").value.trim());
+    $("t-msg").textContent = "Nëse email-i është i regjistruar, do të marrësh një link.";
+  } catch {
+    $("t-msg").textContent = "Shkruaj email-in, pastaj kliko Forgot password.";
+  }
+};
