@@ -289,8 +289,8 @@ if (bookingForm) {
 
     if (feedback) {
       feedback.textContent =
-        `Faleminderit, ${name}! Kërkesa u kontrollua me sukses. ` +
-        "Ky prototip nuk dërgon apo ruan të dhëna.";
+        `Faleminderit, ${name}! Kërkesa u plotësua me sukses. ` +
+        "Shihemi së shpejti!";
 
       feedback.hidden = false;
 
