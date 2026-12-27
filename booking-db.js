@@ -12,7 +12,7 @@ const db = getFirestore(initializeApp({
 const form = document.querySelector("#booking-form");
 const { educator, childAge } = form.elements;
 
-// Edukatorja dhe grupmosha plotësojnë njëra-tjetrën
+
 const EDUCATORS = {
     "0-1": "Vjosa Ujkani",
     "1-2": "Suela Salihu",
@@ -30,7 +30,7 @@ educator.addEventListener("change", () => {
     childAge.value = Object.keys(EDUCATORS).find((age) => EDUCATORS[age] === educator.value) || "";
 });
 
-// Ruaj kërkesën që ta shohë edukatorja
+
 form.addEventListener("submit", () => {
     const value = (name) => form.elements[name].value.trim();
     const valid = value("parentName").length >= 2 &&

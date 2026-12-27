@@ -1,6 +1,6 @@
 "use strict";
 
-// Kontrollon fushat e reja para se të ekzekutohen app.js dhe booking.js
+
 document.querySelector("#booking-form").addEventListener("submit", (event) => {
     const form = event.currentTarget;
     const invalid = ["childName", "phone", "educator"]
