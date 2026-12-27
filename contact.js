@@ -37,3 +37,26 @@ form.addEventListener("reset", () => {
     dateError.textContent = "";
     setTimeout(updateCount);
 });
+// Email përshëndetës
+form.addEventListener("submit", () => {
+    const name = form.elements.parentName.value.trim();
+    const email = form.elements.email.value.trim();
+    const status = document.querySelector("#email-status");
+    status.textContent = "";
+
+    const valid = name.length >= 2 &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
+        form.elements.childAge.value &&
+        document.querySelector("#consent").checked;
+    if (!valid) return;
+
+    emailjs.send("service_y1k77wp", "template_2wqk0yf", { email }, {
+        publicKey: "T7i5JYEh3F0VdXl_E",
+        limitRate: { throttle: 30000 },
+    })
+        .then(() => { status.textContent = "Të dërguam një email përshëndetës."; })
+        .catch((err) => {
+            console.log(err);
+            status.textContent = "Gabim: " + err.status + " " + err.text;
+        });
+}, true);
