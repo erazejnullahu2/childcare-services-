@@ -31,7 +31,7 @@ async function showList(name, format) {
   }));
 }
 const showAbsences = () => showList("absences", (a) => `${a.date}: ${a.reason}`);
-const showReviews = () => showList("reviews", (r) => `${r.stars}/5: ${r.text}`);
+const showComments = () => showList("comments", (c) => `${c.teacher}: ${c.text}`);
 
 async function send(form, name, data, done, refresh) {
   const button = form.querySelector("button");
@@ -54,11 +54,6 @@ $("absence-form").onsubmit = (event) => {
   send(event.target, "absences", { date: $("date").value, reason: $("reason").value.trim() },
     "Mungesa u ruajt.", showAbsences);
 };
-$("review-form").onsubmit = (event) => {
-  event.preventDefault();
-  send(event.target, "reviews", { stars: $("stars").value, text: $("review").value.trim() },
-    "Faleminderit për vlerësimin!", showReviews);
-};
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
@@ -76,7 +71,7 @@ onAuthStateChanged(auth, async (user) => {
     $("speech").textContent = SPEECHES[child.educator] || "";
     const payment = (await getDoc(doc(db, "payments", user.uid))).data();
     $("paid").textContent = payment?.lastMonth || "Nuk ka pagesë të regjistruar";
-    await Promise.all([showAbsences(), showReviews()]);
+    await Promise.all([showAbsences(), showComments()]);
   } catch (error) {
     $("msg").textContent = "Leximi dështoi: " + error.code;
   }
