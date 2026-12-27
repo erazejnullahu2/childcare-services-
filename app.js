@@ -104,3 +104,28 @@ if (window.jQuery) {
     }
   });
 }
+
+
+
+
+// Filtrimi i programeve sipas moshës (Personi 3)
+const filterButtons = document.querySelectorAll("[data-filter]");
+const programCards = [...document.querySelectorAll("[data-age]")];
+
+filterButtons.forEach((item) => {
+  item.setAttribute("aria-pressed", String(item === button));
+});
+
+const visibleCards = programCards.filter((card) => {
+  return selectedAge === "all" || card.dataset.age === selectedAge;
+});
+
+programCards.forEach((card) => {
+  card.hidden = !visibleCards.includes(card);
+});
+
+const emptyState = document.querySelector("[data-empty]");
+
+if (emptyState) {
+  emptyState.hidden = visibleCards.length >0;
+}
