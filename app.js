@@ -318,3 +318,4 @@ document.querySelectorAll(".faq-list").forEach((list) => {
       });
     });
   });
+});
