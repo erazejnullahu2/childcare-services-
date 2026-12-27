@@ -1,5 +1,14 @@
-# Little Nest – React
+# Little Nest React + Material UI
 
-Five React pages, reusable components, original CSS, mobile navigation, testimonials, age filters, FAQ and client-side form validation. No personal data is sent or stored.
+Kjo është demonstrata e veçantë e kërkuar në projekt. Ajo ndan disa programe në komponentin `ProgramCard`, kalon të dhënat si props, përdor `useState` për filtrin dhe mirëseardhjen, si dhe `useMemo`/`reduce` për përmbledhjen e të dhënave. Material UI përdoret për AppBar, Card, Button, Chip, Grid, Avatar dhe Typography.
 
-Run `npm install`, `npm run dev`, and `npm run build` in this folder. On Windows PowerShell use `npm.cmd`.
+## Nisja
+
+Kërkohet Node.js dhe npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Për ndërtim prodhimi: `npm run build`. Ky demo është i ndarë nga faqja klasike HTML/CSS/JavaScript. Të dhënat janë statike dhe nuk ka backend.
