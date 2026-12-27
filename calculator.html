@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Përllogarit një kosto orientuese të kujdesit për fëmijë në Little Nest.">
+  <title>Kalkulatori i kostos | Little Nest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="app.js" defer></script>
+  <script src="calculator.js" defer></script>
+  <style>
+    .calculator-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    main.container { padding-bottom: 70px; }
+    .page-intro { padding: 55px 0 30px; }
+    .page-intro h1 { font: 700 clamp(32px, 5vw, 54px) var(--serif, Georgia); margin: 12px 0; }
+    .page-intro p { color: var(--muted, #69756e); max-width: 650px; }
+    .calculator-fields { display: grid; gap: 16px; margin: 20px 0; }
+    .calculator-result { background: var(--mint, #e4f0e5); }
+    .calculator-total { display: block; font: 700 clamp(36px, 6vw, 64px) var(--serif, Georgia); color: var(--green-dark, #355441); }
+    .calculator-breakdown { margin: 20px 0; }
+    .calculator-breakdown div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #b8cebc; }
+    .calculator-breakdown dd { margin: 0; font-weight: 700; text-align: right; }
+    .calculator-note { color: var(--muted, #69756e); font-size: 0.9rem; }
+    .calculator-error { color: #9c3225; }
+    @media (max-width: 720px) { .calculator-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Kalo te përmbajtja</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Little Nest, faqja kryesore">
+        <span class="brand-mark">✿</span><span>little nest<small>kujdes me dashuri</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Navigimi kryesor">
+        <a href="index.html">Kryefaqja</a>
+        <a href="services.html">Shërbimet</a>
+        <a href="programs.html">Programet</a>
+        <a class="active" href="calculator.html" aria-current="page">Kalkulatori</a>
+        <a href="about.html">Rreth nesh</a>
+        <a href="contact.html">Kontakti</a>
+        <a class="button button-small" href="contact.html#booking">Rezervo vizitë <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <section class="page-intro">
+      <span class="tag">Mjet për prindërit</span>
+      <h1>Kalkulatori i kostos së kujdesit</h1>
+      <p>Vendos orarin dhe tarifën që dëshiron për të marrë një përllogaritje orientuese.</p>
+    </section>
+    <div class="calculator-layout">
+      <form class="form-card" id="cost-form">
+        <h2>Orari dhe tarifa</h2>
+        <div class="calculator-fields">
+          <div class="field">
+            <label for="hours">Orë në ditë</label>
+            <input id="hours" name="hours" type="number" min="0.5" max="12" step="0.5" value="5" required>
+          </div>
+          <div class="field">
+            <label for="days">Ditë në javë</label>
+            <select id="days" name="days">
+              <option value="1">1 ditë</option><option value="2">2 ditë</option>
+              <option value="3">3 ditë</option><option value="4">4 ditë</option>
+              <option value="5" selected>5 ditë</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rate">Tarifa për orë (€)</label>
+            <input id="rate" name="rate" type="number" min="0" max="1000" step="0.01" value="3" required aria-describedby="rate-note">
+            <small id="rate-note" class="calculator-note">3 € është tarifë shembull. Mund ta ndryshosh.</small>
+          </div>
+          <div class="field">
+            <label for="weeks">Javë për përllogaritje</label>
+            <select id="weeks" name="weeks">
+              <option value="1">1 javë</option><option value="2">2 javë</option>
+              <option value="3">3 javë</option><option value="4" selected>4 javë</option>
+              <option value="5">5 javë</option>
+            </select>
+          </div>
+        </div>
+        <button class="button button-outline" type="reset">Rikthe vlerat fillestare</button>
+      </form>
+      <section class="form-card calculator-result" aria-labelledby="result-title">
+        <h2 id="result-title">Përllogaritja</h2>
+        <div id="cost-output" aria-live="polite" aria-atomic="true">
+          <p>Kostoja për periudhën e zgjedhur</p>
+          <strong class="calculator-total" id="total">300,00 €</strong>
+          <dl class="calculator-breakdown">
+            <div><dt>Në ditë</dt><dd id="daily">15,00 €</dd></div>
+            <div><dt>Në javë</dt><dd id="weekly">75,00 €</dd></div>
+            <div><dt>Orë gjithsej</dt><dd id="total-hours">100</dd></div>
+          </dl>
+        </div>
+        <p id="cost-error" class="calculator-error" role="status" hidden>Kontrollo orët dhe tarifën e vendosur.</p>
+        <p class="calculator-note">Rezultati është orientues. Tarifat reale dhe shërbimet shtesë duhen konfirmuar me qendrën.</p>
+        <a class="text-link" href="contact.html#booking">Kontakto qendrën →</a>
+      </section>
+    </div>
+    <p class="calculator-note">Vlerat llogariten në pajisjen tënde dhe nuk dërgohen askund.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> Little Nest. Projekt demonstrues për qëllime mësimore.</span>
+      <a href="contact.html#privacy">Privatësia</a>
+    </div>
+  </footer>
+</body>
+</html>
