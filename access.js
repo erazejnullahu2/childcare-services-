@@ -96,6 +96,7 @@ $("profile-form").onsubmit = async (event) => {
       educator: EDUCATORS[age],
     });
     $("msg").textContent = "Të dhënat u ruajtën.";
+    location.href = "dashboard.html";
   } catch (error) {
     $("msg").textContent = "Ruajtja dështoi: " + error.code;
   }
